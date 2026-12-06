@@ -6,13 +6,15 @@ Explicación completa (en inglés): [README](../README.md)
 
 ## ¿Todavía lo necesito?
 
-AMD corrigió el fallo en **Adrenalin 26.11.1** (12 de noviembre de 2026) para RX 7000 y posteriores. **Adrenalin 26.11.2** (18 de noviembre) añade las RX 5000 y RX 6000, pero sus notas solo nombran Windows 10. Las tarjetas Polaris y Vega todavía no están corregidas.
+No, si tu driver está al día: AMD ya corrigió el fallo en todas las tarjetas afectadas. **Adrenalin 26.11.1** (12 de noviembre de 2026) corrigió las RX 7000 y posteriores, **26.11.2** (18 de noviembre) las RX 5000 y RX 6000, y **26.12.1** (diciembre) las Polaris y Vega.
 
-| Tu tarjeta | Qué hacer |
+| Tu tarjeta | Driver con la corrección de AMD |
 |---|---|
-| **RX 7000, RX 9000** | Actualiza a Adrenalin 26.11.1. Si aplicaste esta solución, ejecútala otra vez y pulsa **F**: quita el bloqueo cuando el driver nuevo ya no lo necesita. |
-| **RX 5000, RX 6000** | Adrenalin 26.11.2 lo corrige en Windows 10 (26.11.1 no lo hacía). Actualiza y pulsa **C**. Si todavía dice AFFECTED (por ejemplo en Windows 11), pulsa **F**. |
-| **Serie RX 400/500 (como la RX 580), Vega** | **AMD todavía no lo ha corregido. Usa esta solución (pasos abajo).** |
+| **RX 7000, RX 9000** | Adrenalin 26.11.1 o posterior |
+| **RX 5000, RX 6000** | Adrenalin 26.11.2 o posterior (26.11.1 no las corregía) |
+| **Serie RX 400/500 (como la RX 580), Vega, Radeon VII** | Adrenalin 26.12.1, el driver aparte para Polaris y Vega |
+
+Si aplicaste esta solución, ejecútala otra vez después de actualizar y pulsa **F**: quita el bloqueo cuando el driver nuevo ya no lo necesita. Si no puedes actualizar el driver, esta solución sigue funcionando (pasos abajo).
 
 ## Cómo usarlo
 

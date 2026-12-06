@@ -34,18 +34,18 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Version   = '1.1.3'
+$Version   = '1.1.4'
 $Copy      = Join-Path $env:SystemRoot 'System32\config\systemprofile\AppData\Local\AMD\atieclxx.exe'
 $SystemSid = 'S-1-5-18'
 # Normal background writes from this utility are close to zero. The bug writes ~650 KB/s.
 $AffectedBytesPerSec = 50KB
-# Polaris and Vega (GCN) cards: RX 460-590, RX 640, RX Vega, Radeon VII. AMD's 26.11.1 fix
-# doesn't cover them yet. The word boundaries keep RDNA's RX 5500-5700 out. Vega graphics
+# Polaris and Vega (GCN) cards: RX 460-590, RX 640, RX Vega, Radeon VII. AMD fixed them in
+# 26.12.1, a separate driver branch. The word boundaries keep RDNA's RX 5500-5700 out. Vega graphics
 # built into Ryzen CPUs aren't matched: which driver branch covers them isn't known, and
 # the general advice fits them either way.
 $GcnPattern = '\bRX\s*(4[6-9]0|5[0-9]0|640)X?\b|\bRX\s+Vega\b|Radeon\s+VII\b'
 # RX 5000 and RX 6000 cards (RX 5300-5700, RX 6300-6950, desktop and laptop): not covered by
-# 26.11.1; AMD's 26.11.2 release notes name them on Windows 10 only.
+# 26.11.1; fixed in 26.11.2.
 $Rdna12Pattern = '\bRX\s*(5[3-7]|6[3-9])[05]0(?!\d)'
 
 function Get-AmdGpus {
@@ -182,18 +182,19 @@ function Invoke-Check {
         Write-Host '  AFFECTED: the utility is constantly writing to your system drive.' -ForegroundColor Red
         switch (Get-GcnState) {
             'all' {
-                Write-Host '  AMD has not fixed this for Polaris and Vega cards yet.'
-                Write-Host '  Run the fix (as administrator) to stop it.'
+                Write-Host '  AMD fixed this for Polaris and Vega cards in Adrenalin 26.12.1, a separate'
+                Write-Host '  driver for these cards. Update the driver, or run the fix (as administrator)'
+                Write-Host '  to stop it now.'
             }
             'some' {
-                Write-Host '  This PC has a Polaris or Vega card, which AMD has not fixed yet, and another'
-                Write-Host '  Radeon. A driver update may not be enough here, so run the fix (as administrator).'
+                Write-Host '  This PC has a Polaris or Vega card and another Radeon. AMD fixed Polaris and'
+                Write-Host '  Vega in Adrenalin 26.12.1, a separate driver from the one for newer cards, so'
+                Write-Host '  update both drivers, or run the fix (as administrator) to stop it now.'
             }
             default {
                 if (Test-Rdna12Card) {
-                    Write-Host '  AMD''s fix for RX 5000/6000 is in Adrenalin 26.11.2 and names Windows 10 only.'
-                    Write-Host '  Update the driver and run Check again; if it still says AFFECTED, run the fix'
-                    Write-Host '  (as administrator).'
+                    Write-Host '  AMD fixed this for RX 5000/6000 in Adrenalin 26.11.2. Update the driver,'
+                    Write-Host '  or run the fix (as administrator) to stop it now.'
                 } else {
                     Write-Host '  AMD fixed this in Adrenalin 26.11.1 for RX 7000 and newer. Update the driver,'
                     Write-Host '  or run the fix (as administrator) to stop it now.'

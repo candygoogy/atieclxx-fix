@@ -6,20 +6,20 @@ Quick start in other languages: [简体中文](docs/README.zh-CN.md) · [Portugu
 
 ## Do I still need this?
 
-AMD fixed the bug in **Adrenalin 26.11.1** (12 November 2026) for RX 7000 and newer. **Adrenalin 26.11.2** (18 November) adds RX 5000 and RX 6000 cards, but its release notes name Windows 10 only. Polaris and Vega cards aren't fixed yet.
+No, once your driver is up to date: AMD has fixed the bug for every affected card. **Adrenalin 26.11.1** (12 November 2026) fixed RX 7000 and newer, **26.11.2** (18 November) RX 5000 and RX 6000, and **26.12.1** (December) Polaris and Vega.
 
-| Your card | What to do |
+| Your card | Driver with AMD's fix |
 |---|---|
-| **RX 7000, RX 9000** | Update to Adrenalin 26.11.1. If you applied this fix, run it once more and press **F**: it removes the block when the new driver no longer needs it. |
-| **RX 5000, RX 6000** | Adrenalin 26.11.2 fixes it on Windows 10 (26.11.1 didn't: an RX 6650 XT and an RX 6950 XT still looped). Update, then press **C**. If it still says AFFECTED (for example on Windows 11), press **F**. |
-| **RX 400/500 series, Vega** | **Not fixed by AMD yet. Use this fix ([steps below](#fix-it)).** |
+| **RX 7000, RX 9000** | Adrenalin 26.11.1 or newer |
+| **RX 5000, RX 6000** | Adrenalin 26.11.2 or newer (26.11.1 didn't fix these: an RX 6650 XT and an RX 6950 XT still looped) |
+| **RX 400/500 series, Vega, Radeon VII** | Adrenalin 26.12.1, the separate driver for Polaris and Vega |
 
-If **Check** finds the bug, it also says what to do for your card.
+If **Check** finds the bug, it names the driver for your card. If you applied this fix, run it once more after updating and press **F**: it removes the block when the new driver no longer needs it. If you can't update the driver, this fix still works ([steps below](#fix-it)).
 
-- **Polaris and Vega:** they use a separate driver branch (the 26.5.2 Polaris driver is on it), and the bug is confirmed there on an RX 560 and an RX 580. AMD's rep u/AMD_Vik [says](https://www.reddit.com/r/Amd/comments/1xrpb1o/amd_confirms_radeon_driver_bug_causing_constant/19sfum5ywvcw0/) the filter driver works differently on these cards, so the fix "may take us a while to work in".
+- **Polaris and Vega:** they use a separate driver branch, so 26.12.1 is a different download from the driver for newer cards. Its release notes name RX 400/500, RX Vega and Radeon VII.
 - **The test PC on 26.11.1** (RX 9070 XT, installed over 26.10.2): with the block removed, the utility wrote nothing new in 13 hours. After a clean Driver Only install of 26.11.1 it wrote nothing at all. 26.11.1 doesn't bring back the missing amdkmpfd files; the driver no longer starts that install at all ([details](docs/how-it-works.md#7-amds-fix-in-adrenalin-26111)).
 
-In November 2026, Radeon owners noticed `atieclxx.exe` (the "AMD External Events Utility" that ships with Adrenalin) writing to disk nonstop, even on an idle PC. AMD confirmed the bug and fixed it in Adrenalin 26.11.1 (see above). Before that, the usual advice was to disable the service, which breaks FreeSync on some PCs.
+In November 2026, Radeon owners noticed `atieclxx.exe` (the "AMD External Events Utility" that ships with Adrenalin) writing to disk nonstop, even on an idle PC. AMD confirmed the bug and fixed it between Adrenalin 26.11.1 and 26.12.1 (see above). Before that, the usual advice was to disable the service, which breaks FreeSync on some PCs.
 
 This repo finds what the utility is actually writing and blocks only that. Users have confirmed it on RX 580, RX 6700 XT, RX 6950 XT, RX 7800 XT, RX 7900 XTX, RX 9060 XT, RX 9070 and RX 9070 XT, on Windows 10 and 11.
 

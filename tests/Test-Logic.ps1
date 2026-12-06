@@ -64,19 +64,19 @@ foreach ($n in 'Radeon RX 580 Series','AMD Radeon RX 7600','AMD Radeon RX 7800 X
 
 # Check
 New-State $Polaris @($Bug) $false $false
-Expect 'Check, Polaris, affected' (Run { Invoke-Check }) @('AFFECTED', 'not fixed this for Polaris and Vega') @('26.11.1')
+Expect 'Check, Polaris, affected' (Run { Invoke-Check }) @('AFFECTED', 'Adrenalin 26.12.1', 'Polaris and Vega', 'run the fix') @('26.11.1', 'has not fixed')
 
 New-State $Rdna4 @($Bug) $false $false
 Expect 'Check, RX 9070 XT, affected' (Run { Invoke-Check }) @('AFFECTED', 'fixed this in Adrenalin 26.11.1') @('Polaris')
 
 New-State 'AMD Radeon RX 6600' @($Bug) $false $false
-Expect 'Check, RX 6600, affected' (Run { Invoke-Check }) @('AFFECTED', 'Adrenalin 26.11.2', 'Windows 10 only', 'run the fix') @('not your card', 'Polaris', 'RX 7000 and newer')
+Expect 'Check, RX 6600, affected' (Run { Invoke-Check }) @('AFFECTED', 'Adrenalin 26.11.2', 'run the fix') @('Windows 10', 'Polaris', 'RX 7000 and newer')
 
 New-State @('AMD Radeon(TM) Vega 11 Graphics', $Rdna4) @($Bug) $false $false
 Expect 'Check, Vega iGPU + RX 9070 XT, affected' (Run { Invoke-Check }) @('AFFECTED', 'fixed this in Adrenalin 26.11.1') @('Polaris')
 
 New-State @('AMD Radeon(TM) Graphics', $Polaris) @($Bug) $false $false
-Expect 'Check, Ryzen iGPU + RX 580, affected' (Run { Invoke-Check }) @('AFFECTED', 'Polaris or Vega card', 'may not be enough') @('26.11.1')
+Expect 'Check, Ryzen iGPU + RX 580, affected' (Run { Invoke-Check }) @('AFFECTED', 'Polaris or Vega card', 'Adrenalin 26.12.1', 'update both drivers') @('26.11.1', 'has not fixed')
 
 New-State $Rdna4 @(0) $true $true
 Expect 'Check, block on, driver changed' (Run { Invoke-Check }) @('OK:', 'Run Fix once')
